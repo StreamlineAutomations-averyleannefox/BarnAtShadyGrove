@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-taupe: #a89f91;
+  --color-brand-mocha: #6b5e51;
+  --color-brand-ivory: #fdfcfb;
+  --color-brand-beige: #f5f2ed;
+  --color-brand-gold: #c5a059;
+  --color-brand-dark: #1a1a1a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans bg-brand-ivory text-brand-dark antialiased overflow-x-hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-light;
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply max-w-7xl mx-auto px-6 md:px-12;
+  }
+  
+  .btn-luxury {
+    @apply relative inline-flex items-center justify-center px-8 py-3 overflow-hidden font-serif text-lg tracking-widest transition-all duration-500 border border-brand-mocha/30 hover:border-brand-mocha;
+  }
+  
+  .btn-luxury-fill {
+    @apply relative inline-flex items-center justify-center px-8 py-3 overflow-hidden font-sans text-[11px] font-bold tracking-[0.25em] uppercase transition-all duration-500 bg-brand-mocha text-white border border-brand-mocha hover:bg-brand-taupe hover:border-brand-taupe shadow-sm;
+  }
+
+  .btn-luxury-outline {
+    @apply relative inline-flex items-center justify-center px-8 py-3 overflow-hidden font-sans text-[11px] font-bold tracking-[0.25em] uppercase transition-all duration-500 border border-brand-mocha/30 text-brand-mocha hover:bg-brand-mocha hover:text-white hover:border-brand-mocha;
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    @apply uppercase tracking-[0.3em] text-[10px] font-medium text-brand-taupe;
+  }
+
+  .oval-mask {
+    clip-path: ellipse(50% 50% at 50% 50%);
+  }
+
+  .texture-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    @apply absolute inset-0 opacity-[0.03] pointer-events-none;
+  }
+}
+
+.ornamental-line {
+  @apply h-px bg-brand-mocha/20 w-full relative;
+}
+
+.ornamental-line::after {
+  content: '';
+  @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 border border-brand-mocha/40 rotate-45 bg-brand-ivory;
+}
+
+/* Custom scrollbar for luxury feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-beige;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-taupe/40 hover:bg-brand-taupe/60 transition-colors;
+}
+
+/* Intro Animation Helpers */
+.intro-line {
+  @apply absolute h-px bg-brand-ivory/20;
+}
